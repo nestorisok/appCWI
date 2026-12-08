@@ -144,6 +144,11 @@
 
 .imgContainer img {
     width: 100%;
+    height: 60vh;
+    max-height: 520px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
 }
 
 .imgContainer .imgCaption {
