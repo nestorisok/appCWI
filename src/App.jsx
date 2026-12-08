@@ -28,7 +28,7 @@ const HeaderNavBar = () => {
             <a href="#problem">Problem</a>{/*About the Problem*/}
             <a href="#solution">Solution</a>{/*About the Solution*/}
             <a href="#roi">ROI</a>{/*Find your ROI*/}
-            <a href="#calcResults">Results</a>{/*Results*/}
+            <a href="#results">Results</a>{/*Results*/}
             <a href="#who">Who are we?</a>{/*About CWI*/}
     </div>
     {/*       Navbar ended        */}
@@ -493,7 +493,7 @@ const CalcROI = ({soilType}) => {
       
     </div>
 
-    <div className='calcResults'>
+    <div className='calcResults' id='results'>
       <h1>Results</h1>
 
       <div>
