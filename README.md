@@ -1,14 +1,16 @@
 # CWI Soil Arability Web App
 
-A full stack web application built for the **California Water Institute (CWI) at Fresno State** that helps farmers and land managers evaluate the soil composition and pond construction ROI of a selected field area.
+A prototype full-stack web application built for the **California Water Institute (CWI) at Fresno State** that helps farmers and land managers evaluate the soil of a selected field and estimate the cost of building a pond on it.
+
+![CWI web app home page](docs/hero.png)
 
 ---
 
 ## What It Does
 
 1. **Draw a field boundary** on an interactive map using polygon drawing tools
-2. **Query soil data** for that area using the USDA Soil Data Mart API
-3. **Calculate pond and levee earthwork costs** using a live ROI calculator
+2. **Look up the soil type** for that area from the USDA Soil Data Access service
+3. **Estimate pond and levee costs** with a live ROI calculator: earthwork volume, construction cost, and how much of the land will hold water
 
 ---
 
@@ -19,7 +21,7 @@ A full stack web application built for the **California Water Institute (CWI) at
 | Frontend | React 19, Vite, JavaScript |
 | Map | Leaflet.js, leaflet-draw |
 | Backend | Node.js, Express |
-| Soil API | USDA Soil Data Mart (SDA) — `sdmdataaccess.sc.egov.usda.gov` |
+| Soil API | USDA Soil Data Access (SDA) — `sdmdataaccess.sc.egov.usda.gov` |
 | Data parsing | xml2js (XML to JSON conversion) |
 
 ---
@@ -28,7 +30,9 @@ A full stack web application built for the **California Water Institute (CWI) at
 
 ### Map and Polygon Drawing
 
-The app uses **Leaflet.js** with the **leaflet-draw** plugin to render an interactive map centered on the Fresno area. Users can draw a custom polygon boundary over any field. When the polygon is created, edited, or deleted, the app captures the GeoJSON coordinates and passes them to the soil data component.
+The app uses **Leaflet.js** with the **leaflet-draw** plugin to render an interactive map of the Fresno area. Users draw a custom polygon over any field. When the polygon is created, edited, or deleted, the app captures its GeoJSON coordinates and shows a field summary: area in acres, perimeter, center point, and corner coordinates. Clicking **Get Soil Data** sends the boundary to the backend and returns the field's primary soil type.
+
+![Drawing a field and looking up its soil type](docs/map.png)
 
 ### Soil Data Pipeline (`server.cjs`)
 
@@ -52,7 +56,7 @@ The server runs on port 5000. The React frontend fetches from `http://localhost:
 
 ### ROI Calculator
 
-A reactive calculator built in React that takes **9 engineering inputs** and computes pond and levee earthwork metrics in real time using chained `useEffect` hooks:
+A reactive calculator built in React that takes **9 engineering inputs** and updates its results as the user types, using chained `useEffect` hooks:
 
 - Pond size, length, width
 - Inside/outside levee slope
@@ -65,18 +69,24 @@ A reactive calculator built in React that takes **9 engineering inputs** and com
 - Wetted area and net inside length
 - Wetted area as a percentage of gross acreage
 
+The calculator guards against impossible inputs: if the levees would take up more space than the pond itself, the wetted area shows 0 instead of a misleading value.
+
+**Example:** a 10-acre pond (660 × 660 ft) with 3:1 slopes, a 12 ft levee top, 2 ft of freeboard, and 6 ft of water needs about **28,160 yd³** of earthwork (about **$337,920**) and leaves **7.6 acres** (76%) as water surface.
+
+![ROI calculator with a 10-acre pond example](docs/roi_calculator.png)
+
 ---
 
 ## Project Structure
 
 ```
-appCWI-main/
+appCWI/
   src/
     App.jsx         ← All components: Map, SoilData, CalcROI, Nav, Home
     index.css       ← Styles
     assets/         ← Images (Fresno Ag, FS logo)
+  docs/             ← Screenshots used in this README
   server.cjs        ← Express backend, USDA SDA API pipeline (provided by instructor)
-  server_OLD.js     ← Earlier version of the server (reference only)
   index.html        ← Entry point
   vite.config.js    ← Vite config
   package.json
@@ -111,17 +121,15 @@ Server runs on `http://localhost:5000`
 npm run dev
 ```
 
-Frontend runs on `http://localhost:5173`
-
-Open `http://localhost:5173` in your browser.
+Frontend runs on `http://localhost:5173`. Open it in your browser.
 
 ---
 
 ## Notes
 
-- `server.cjs` was provided by the instructor per CWI's data access requirements. It handles authentication and XML parsing for the USDA SDA API.
-- The map is centered on the Fresno/CWI area by default (`36.764061, -119.951692`)
-- The app was built as a semester-long independent project to present to the California Water Institute at Fresno State as a prototype tool
+- This is a **prototype** built at Fresno State to demonstrate the concept to the California Water Institute.
+- `server.cjs` was provided by the instructor per CWI's data access requirements. It handles the USDA SDA API requests and XML parsing.
+- The map is centered on the Fresno/CWI area by default (`36.764061, -119.951692`).
 
 ---
 
