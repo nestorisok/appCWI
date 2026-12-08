@@ -246,37 +246,37 @@ const Home = () => {
   return (
     <>
       <div className="imgContainer">
-        <img src={fresnoAg}/>
-      
+        <img src={fresnoAg} alt="Aerial view of farmland in the Central Valley" />
+
           <div className="imgCaption">
             <h1>California Water Institute</h1>
             <p>
-
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin quis mattis nunc. Phasellus at placerat augue. Sed ornare tellus blandit, volutpat mi a, faucibus sem. Cras dictum nulla eu convallis vestibulum. Aliquam erat volutpat. Vestibulum eu laoreet augue.
+              A prototype tool for the California Water Institute at Fresno State that helps
+              farmers and land managers evaluate a field's soil and estimate the cost of building
+              a pond.
             </p>
           </div>
       </div>
-    
-      {/*     Image of selected navBar item                 */}
-      {/*     Image of selected navBar item end             */}
 
       {/*     Boxes explaining each item in the navBar      */}
 
       <div className = "infoContainer" id ='problem'>
         <h1>Problem</h1>
         <p>
-
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin quis mattis nunc. Phasellus at placerat augue. Sed ornare tellus blandit, volutpat mi a, faucibus sem. Cras dictum nulla eu convallis vestibulum. Aliquam erat volutpat. Vestibulum eu laoreet augue. Mauris ullamcorper lorem nisl, eget accumsan justo sagittis volutpat. Vestibulum aliquet tellus urna, et vestibulum erat consequat vitae. Nullam non bibendum arcu. Sed facilisis auctor lacus id tincidunt. Sed molestie efficitur luctus. Nam placerat sollicitudin volutpat. Sed tellus ligula, sagittis vel condimentum sed, convallis ut sapien.
-
+          Farmers deciding whether to build a pond on their land need two key pieces of
+          information: what type of soil they are working with, and how much earthwork the pond
+          and its levees will require. Today, that information is spread across separate tools,
+          soil surveys, and hand calculations.
         </p>
       </div>
 
       <div className = "infoContainer" id ='solution'>
         <h1>Our approach</h1>
         <p>
-
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin quis mattis nunc. Phasellus at placerat augue. Sed ornare tellus blandit, volutpat mi a, faucibus sem. Cras dictum nulla eu convallis vestibulum. Aliquam erat volutpat. Vestibulum eu laoreet augue. Mauris ullamcorper lorem nisl, eget accumsan justo sagittis volutpat. Vestibulum aliquet tellus urna, et vestibulum erat consequat vitae. Nullam non bibendum arcu. Sed facilisis auctor lacus id tincidunt. Sed molestie efficitur luctus. Nam placerat sollicitudin volutpat. Sed tellus ligula, sagittis vel condimentum sed, convallis ut sapien.
-
+          This tool brings those steps into one place. Draw a field boundary on the map, and the
+          app looks up the soil type for that area from the USDA Soil Data Access service. Then
+          enter the pond and levee measurements to estimate earthwork volume, construction cost,
+          and how much of the land will hold water.
         </p>
       </div>
 
@@ -295,13 +295,10 @@ const Home = () => {
       <div className = "infoContainer" id ='who'>
         <h1>Who we are</h1>
         <p>
-
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin quis mattis nunc. Phasellus at placerat augue. Sed ornare tellus blandit, volutpat mi a, faucibus sem. Cras dictum nulla eu convallis vestibulum. Aliquam erat volutpat. Vestibulum eu laoreet augue. Mauris ullamcorper lorem nisl, eget accumsan justo sagittis volutpat. Vestibulum aliquet tellus urna, et vestibulum erat consequat vitae. Nullam non bibendum arcu. Sed facilisis auctor lacus id tincidunt. Sed molestie efficitur luctus. Nam placerat sollicitudin volutpat. Sed tellus ligula, sagittis vel condimentum sed, convallis ut sapien.
-
+          This prototype was built by Nestor Garcia-Lujano, a Computer Science student at
+          California State University, Fresno, for the California Water Institute.
         </p>
       </div>
-
-
 
       {/*     End of content boxes                          */}
 
