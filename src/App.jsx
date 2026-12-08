@@ -395,11 +395,11 @@ const CalcROI = ({soilType}) => {
       }, [outsideLength, lessOutsideLevee, lessTop, lessInsideLevee, plusWettedInsideLevee]);
   
       useEffect(() => {
-      const value = ((outsideLength - (lessOutsideLevee + lessTop + lessInsideLevee) + plusWettedInsideLevee) * (outsideLength - (lessOutsideLevee + lessTop + lessInsideLevee) + plusWettedInsideLevee) / 9);
+      const net = outsideLength - (lessOutsideLevee + lessTop + lessInsideLevee) + plusWettedInsideLevee;
+      const value = net > 0 ? (net * net) / 9 : 0; // no wetted area if levees take up the whole pond
       setWettedArea(value || 0); // 0 if empty
       }, [outsideLength, lessOutsideLevee, lessTop, lessInsideLevee, plusWettedInsideLevee]);
-  
-
+      
     return (
   <>
     <div className="calcContainer">
