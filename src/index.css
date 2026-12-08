@@ -82,8 +82,9 @@
 /************** Navbar ended ***************/
 
 .infoContainer {
-    margin: 5%;
-    padding-bottom: 2%;
+    max-width: 1100px;
+    margin: 5% auto;
+    padding-bottom: 0 5% 2%;
     text-align: left;
 }
 
@@ -159,6 +160,7 @@
   color: #f1f1f1; /* white text */
   width: 100%; /* full width */
   padding: 3%;
+  box-sizing: border-box;
 }
 
 /************** image container end ***************/
