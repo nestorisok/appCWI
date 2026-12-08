@@ -103,4 +103,28 @@ npm install
 node server.cjs
 ```
 
-Server
+Server runs on `http://localhost:5000`
+
+### Start the frontend
+
+```bash
+npm run dev
+```
+
+Frontend runs on `http://localhost:5173`
+
+Open `http://localhost:5173` in your browser.
+
+---
+
+## Notes
+
+- `server.cjs` was provided by the instructor per CWI's data access requirements. It handles authentication and XML parsing for the USDA SDA API.
+- The map is centered on the Fresno/CWI area by default (`36.764061, -119.951692`)
+- The app was built as a semester-long independent project to present to the California Water Institute at Fresno State as a prototype tool
+
+---
+
+## Author
+
+Nestor Garcia-Lujano — [GitHub](https://github.com/nestorisok) | [LinkedIn](https://www.linkedin.com/in/nestor-g-976032160/)
